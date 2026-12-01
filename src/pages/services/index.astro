@@ -10,24 +10,57 @@ const whyChooseUs = [
   { icon: "🔄", title: "Zero-Gap Guarantee", desc: "Our rapid replacement policy ensures a trained backup guard is deployed within 2 hours if any scheduled guard is unavailable." }
 ];
 
+const diplomaticFaqs = [
+  {
+    q: "How do you ensure your officers understand diplomatic protocol?",
+    a: "All officers assigned to diplomatic missions undergo specialized training in diplomatic etiquette, confidentiality, cultural sensitivity, and protocol compliance before deployment."
+  },
+  {
+    q: "Can you support multiple missions within the same Diplomatic Institution?",
+    a: "Yes. Our teams are trained to coordinate seamlessly across shared chancery buildings, multiple consulates, and multi-mission compounds while maintaining strict access separation."
+  },
+  {
+    q: "How do you balance public access with security at embassies and consulates?",
+    a: "We implement structured visitor screening, appointment verification, and courteous concierge-style access control to keep visa and public queues smooth without compromising security."
+  },
+  {
+    q: "Can you help with security for official events and delegations?",
+    a: "Yes. We provide dedicated event security, VIP close protection, perimeter screening, and liaison with local law enforcement for diplomatic receptions and visiting delegations."
+  },
+  {
+    q: "How do you handle emergencies in government institutions & embassies?",
+    a: "Our officers follow site-specific emergency response SOPs backed by 24/7 command center monitoring, rapid backup dispatch, and coordinated evacuation and incident escalation procedures."
+  }
+];
+
 ---
 
 <BaseLayout
   title="Security Services | Hind Security Services - Professional Guards, Patrols & CCTV"
   description="Explore Hind Security Services' complete range of professional security solutions: licensed guards, armed security, CCTV surveillance, event security, fire safety training, and 24/7 command center monitoring."
 >
-  <div style="background: linear-gradient(135deg, var(--navy-darkest) 0%, var(--navy-dark) 100%); color: #ffffff; padding: 4.5rem 0 3.5rem 0;">
+  <section class="diplomatic-hero">
     <div class="container">
-      <div class="badge-tag dark">Our Security Services</div>
-      <h1 style="color: #ffffff; margin-bottom: 1rem;">Professional Security Solutions</h1>
-      <p style="color: var(--gray-300); max-width: 750px; font-size: 1.15rem; line-height: 1.7;">
-        From trained unarmed guards and licensed armed officers to advanced CCTV surveillance, event security management, and fire safety training — Hind Security Services delivers end-to-end protection for industries, corporations, and communities across Dadra & Nagar Haveli and Western India.
-      </p>
+      <div class="diplomatic-hero-grid">
+        <div class="diplomatic-hero-content">
+          <h1>Diplomatic Institutions</h1>
+          <p>
+            Diplomatic Institutions require discreet, reliable security to protect people, missions, and sensitive assets. At Securitas, we combine trained security officers, technology, and clear procedures to support safe, calm environments for embassies, consulates, and diplomatic residences.
+          </p>
+          <div class="diplomatic-hero-actions">
+            <a href="/contact" class="diplomatic-btn-primary">Contact us</a>
+            <a href="#services-grid" class="diplomatic-btn-outline">Products and services</a>
+          </div>
+        </div>
+        <div class="diplomatic-hero-media">
+          <img src="/images/diplomatic_institutions.jpg" alt="Diplomatic Institutions Security" />
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- Services Grid -->
-  <section style="padding: 5rem 0; background: var(--gray-50);">
+  <section id="services-grid" style="padding: 5rem 0; background: var(--gray-50);">
     <div class="container">
       <div class="section-header">
         <div class="badge-tag">Core Security Services</div>
@@ -68,49 +101,140 @@ const whyChooseUs = [
     </div>
   </section>
 
-
-  <!-- Facility Management Services -->
-  <section style="padding: 5rem 0; background: var(--gray-50);">
+  <!-- Diplomatic Institutions FAQ Section -->
+  <section class="diplomatic-faq-section">
     <div class="container">
-      <div class="section-header">
-        <div class="badge-tag">Extended Services</div>
-        <h2 class="section-title">Facility Management & Support Services</h2>
-        <p class="section-desc">Beyond security, we offer integrated facility management services to keep your premises safe, clean, and operationally efficient under one contract.</p>
-      </div>
-      <div class="services-grid">
-        {navigation.facilityManagement.map((service) => (
-          <ServiceCard
-            title={service.title}
-            slug={service.slug}
-            desc={service.desc}
-            image={service.image}
-            highlight={service.highlight}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
+      <div class="diplomatic-faq-grid">
+        <div class="diplomatic-faq-left">
+          <div class="diplomatic-faq-eyebrow">FAQ</div>
+          <h2 class="diplomatic-faq-title">
+            Frequently asked questions about<br />
+            security in Diplomatic Institutions
+          </h2>
+          <p class="diplomatic-faq-desc">
+            Here are some common questions from embassies, consulates, and diplomatic residences looking to strengthen security in their area.
+          </p>
+          <a href="/contact" class="diplomatic-faq-btn">Get in touch</a>
+        </div>
 
-  <!-- CTA -->
-  <section class="agency-cta-section">
-    <div class="container" style="text-align: center; max-width: 800px;">
-      <h2 style="color: #ffffff; font-size: 2rem; margin-bottom: 1rem;">Not Sure Which Service You Need?</h2>
-      <p class="agency-cta-desc">
-        Our security consultants will visit your premises, assess your unique requirements, and recommend the right combination of services — all at no cost. Get a customized proposal within 24 hours.
-      </p>
-      <div class="agency-cta-bottom-buttons">
-        <button class="btn btn-primary btn-lg" data-quote-trigger>
-          Get Free Security Assessment
-        </button>
-        <a href="/contact" class="btn btn-emergency btn-lg">
-          Contact Our Team
-        </a>
+        <div class="diplomatic-faq-list" id="diplomaticFaqList">
+          {diplomaticFaqs.map((item) => (
+            <div class="diplomatic-faq-item">
+              <button type="button" class="diplomatic-faq-trigger" aria-expanded="false">
+                <span>{item.q}</span>
+                <svg class="diplomatic-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="diplomatic-faq-answer">
+                <p>{item.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .diplomatic-hero {
+    background-color: #001d31;
+    color: #ffffff;
+    padding: 4.5rem 0;
+  }
+
+  .diplomatic-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .diplomatic-hero-content h1 {
+    font-size: clamp(2rem, 3.2vw, 2.55rem);
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.015em;
+  }
+
+  .diplomatic-hero-content p {
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.68;
+    max-width: 480px;
+    margin: 0 0 1.85rem 0;
+  }
+
+  .diplomatic-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .diplomatic-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #7c14d9;
+    color: #ffffff;
+    border-radius: 9999px;
+    padding: 0.78rem 2rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .diplomatic-btn-primary:hover {
+    background-color: #650fb5;
+    transform: translateY(-1px);
+  }
+
+  .diplomatic-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 9999px;
+    padding: 0.78rem 1.85rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .diplomatic-btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .diplomatic-hero-media {
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background-color: #0b293f;
+  }
+
+  .diplomatic-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .diplomatic-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
   .services-advantage-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -155,4 +279,142 @@ const whyChooseUs = [
       grid-template-columns: 1fr;
     }
   }
+
+  /* Diplomatic FAQ Section */
+  .diplomatic-faq-section {
+    background-color: #ffffff;
+    padding: 5.5rem 0 6rem 0;
+  }
+
+  .diplomatic-faq-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 4.5rem;
+    align-items: start;
+  }
+
+  .diplomatic-faq-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0b1926;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.65rem;
+  }
+
+  .diplomatic-faq-title {
+    font-size: clamp(1.65rem, 2.5vw, 2.05rem);
+    font-weight: 600;
+    color: #0b1926;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem 0;
+  }
+
+  .diplomatic-faq-desc {
+    font-size: 0.88rem;
+    color: #4d5c6b;
+    line-height: 1.62;
+    max-width: 400px;
+    margin: 0 0 1.75rem 0;
+  }
+
+  .diplomatic-faq-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #7c14d9;
+    color: #ffffff;
+    border-radius: 9999px;
+    padding: 0.78rem 2.2rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .diplomatic-faq-btn:hover {
+    background-color: #650fb5;
+    transform: translateY(-1px);
+  }
+
+  .diplomatic-faq-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .diplomatic-faq-item {
+    border-bottom: 1px solid #d5dbe2;
+  }
+
+  .diplomatic-faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    text-align: left;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #0b1926;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .diplomatic-faq-trigger:hover {
+    color: #7c14d9;
+  }
+
+  .diplomatic-faq-chevron {
+    flex-shrink: 0;
+    color: #4d5c6b;
+    transition: transform 0.25s ease;
+  }
+
+  .diplomatic-faq-item.open .diplomatic-faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .diplomatic-faq-answer {
+    display: none;
+    padding: 0 0 1.25rem 0;
+  }
+
+  .diplomatic-faq-item.open .diplomatic-faq-answer {
+    display: block;
+  }
+
+  .diplomatic-faq-answer p {
+    font-size: 0.88rem;
+    color: #4d5c6b;
+    line-height: 1.62;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .diplomatic-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
 </style>
+
+<script>
+  document.querySelectorAll('.diplomatic-faq-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.diplomatic-faq-item');
+      const isOpen = item?.classList.contains('open');
+      document.querySelectorAll('.diplomatic-faq-item').forEach((el) => {
+        el.classList.remove('open');
+        el.querySelector('.diplomatic-faq-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen && item) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

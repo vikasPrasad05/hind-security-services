@@ -1,0 +1,294 @@
+---
+const solutions = [
+  {
+    title: "Integrated Security Services",
+    desc: "Comprehensive manned and electronic security with access control, CCTV and screening, delivered under one command.",
+    image: "/images/control_room.jpg",
+    href: "/services"
+  },
+  {
+    title: "Man-Tech Security Solutions",
+    desc: "AI-powered security solutions with smart surveillance, remote monitoring and command centre operations.",
+    image: "/images/corporate_security_guard.jpg",
+    href: "/services"
+  },
+  {
+    title: "Value Added Services",
+    desc: "Security audits, risk assessments and tailored consulting to enhance safety, compliance and efficiency.",
+    image: "/images/service_guard_duo.jpg",
+    href: "/services"
+  }
+];
+
+const stats = [
+  { value: "1 Lakh+", label: "WORKFORCE DEPLOYED" },
+  { value: "3,100+", label: "CLIENT BASE" },
+  { value: "78+", label: "INDIA OFFICES" }
+];
+---
+
+<section class="pg-solutions-section" id="solutions">
+  <div class="pg-container">
+    <div class="pg-section-header">
+      <div class="pg-eyebrow">
+        <span class="pg-diamond">◇</span> OUR SOLUTIONS
+      </div>
+      <h2 class="pg-section-title">
+        Services Tailored To <span>Your Operations</span>
+      </h2>
+      <p class="pg-section-sub">
+        Delivering comprehensive security solutions through trained professionals, advanced technology and integrated operational support.
+      </p>
+    </div>
+
+    <!-- 3 Large Rounded Image Cards -->
+    <div class="pg-solutions-grid">
+      {solutions.map((item) => (
+        <a href={item.href} class="pg-solution-card">
+          <img src={item.image} alt={item.title} loading="lazy" />
+          <div class="pg-solution-overlay"></div>
+          <div class="pg-solution-content">
+            <div class="pg-solution-text">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+            <span class="pg-solution-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Bottom 3-Column Stats Strip -->
+    <div class="pg-solutions-stats">
+      {stats.map((stat) => (
+        <div class="pg-sol-stat">
+          <div class="pg-sol-stat-val">{stat.value}</div>
+          <div class="pg-sol-stat-lbl">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pg-solutions-section {
+    background-color: #ffffff;
+    padding: 3rem 1.5rem 4rem 1.5rem;
+  }
+
+  .pg-container {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .pg-section-header {
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto 3rem auto;
+  }
+
+  .pg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #005288;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .pg-diamond {
+    font-size: 0.75rem;
+    color: #2b7cb3;
+  }
+
+  .pg-section-title {
+    font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+    font-weight: 600;
+    color: #0b1926;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.85rem 0;
+  }
+
+  .pg-section-title span {
+    color: #005288;
+  }
+
+  .pg-section-sub {
+    font-size: 0.92rem;
+    color: #4d5c6b;
+    line-height: 1.6;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .pg-solutions-grid {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .pg-solution-card {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 360px;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    background-color: #001829;
+    transition:
+      flex 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+
+  .pg-solution-card:first-child {
+    flex: 1.55;
+  }
+
+  .pg-solutions-grid:hover .pg-solution-card {
+    flex: 1;
+  }
+
+  .pg-solutions-grid .pg-solution-card:hover {
+    flex: 1.55;
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px rgba(0, 29, 49, 0.18);
+  }
+
+  .pg-solution-card:hover {
+    box-shadow: 0 22px 45px rgba(0, 29, 49, 0.18);
+  }
+
+  .pg-solution-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pg-solution-card:hover img {
+    transform: scale(1.07);
+  }
+
+  .pg-solution-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 20, 34, 0.05) 30%,
+      rgba(0, 20, 34, 0.72) 68%,
+      rgba(0, 20, 34, 0.94) 100%
+    );
+  }
+
+  .pg-solution-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .pg-solution-text h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.45rem 0;
+    line-height: 1.3;
+  }
+
+  .pg-solution-text p {
+    font-size: 0.77rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .pg-solution-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .pg-solution-card:hover .pg-solution-arrow {
+    background-color: #ffffff;
+    color: #001d31;
+    border-color: #ffffff;
+    transform: rotate(12deg);
+  }
+
+  .pg-solutions-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding-top: 1rem;
+  }
+
+  .pg-sol-stat {
+    border-left: 1px solid #dce6f0;
+    padding-left: 1.5rem;
+  }
+
+  .pg-sol-stat-val {
+    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-weight: 700;
+    color: #003d66;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .pg-sol-stat-lbl {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #687787;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 960px) {
+    .pg-solutions-grid {
+      flex-direction: column;
+    }
+
+    .pg-solution-card,
+    .pg-solution-card:first-child,
+    .pg-solutions-grid:hover .pg-solution-card,
+    .pg-solutions-grid .pg-solution-card:hover {
+      flex: none;
+      width: 100%;
+      height: 300px;
+    }
+
+    .pg-solutions-stats {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>
+

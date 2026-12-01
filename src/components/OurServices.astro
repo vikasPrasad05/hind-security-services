@@ -1,0 +1,222 @@
+---
+const services = [
+  {
+    title: "Security / Gunman",
+    desc: "Security is the most important thing in the corporate world. Many people's misconception is that it is an ignoble expenditure but it is significant for every organisation.",
+    image: "/images/service-security-gunman.jpg",
+    href: "/services"
+  },
+  {
+    title: "Bouncer",
+    desc: "It is often the case that people in danger have no other option than to rely on the support of qualified, professional security personnel to guarantee their personal safety.",
+    image: "/images/service-bouncer.jpg",
+    href: "/services"
+  },
+  {
+    title: "Payroll Processing",
+    desc: "Payroll processing is not just about salaries but also includes the financial records related to an employee's work history, such as deductions, bonuses, overtime, taxes, and more.",
+    image: "/images/service-payroll.jpg",
+    href: "/services"
+  },
+  {
+    title: "Lady Guard",
+    desc: "Female Security is Safer, more disciplined, trustworthy and much more peace giving for family members, children and home relatives. Diligent and disciplined.",
+    image: "/images/service-lady-guard.jpg",
+    href: "/services"
+  },
+  {
+    title: "Recruitment and Manpower supply",
+    desc: "Recruitment services, as can be understood from the name, refers to the recruiting of candidates from different job opportunities in different fields.",
+    image: "/images/service-recruitment.jpg",
+    href: "/services"
+  },
+  {
+    title: "House Keeping",
+    desc: "Housekeeping is not just about cleaning but increase life of the assets. We have excellent reputation of being the best in the industry.",
+    image: "/images/service-housekeeping.jpg",
+    href: "/services"
+  }
+];
+---
+
+<section class="our-services-section" id="our-services">
+  <div class="our-services-container">
+    <div class="our-services-header">
+      <div class="our-services-eyebrow">OUR SERVICES</div>
+      <h2 class="our-services-title">
+        We strongly believe in quality<br />service.
+      </h2>
+      <div class="our-services-divider" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="our-services-grid">
+      {services.map((service) => (
+        <article class="our-service-card">
+          <div class="our-service-card-img">
+            <img src={service.image} alt={service.title} loading="lazy" />
+          </div>
+          <div class="our-service-card-body">
+            <h3 class="our-service-card-title">{service.title}</h3>
+            <p class="our-service-card-desc">{service.desc}</p>
+            <a href={service.href} class="our-service-card-link">
+              READ MORE <span class="our-service-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .our-services-section {
+    background-color: #ffffff;
+    padding: 4.5rem 1.5rem 5.5rem 1.5rem;
+  }
+
+  .our-services-container {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  .our-services-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .our-services-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1592c4;
+    margin-bottom: 0.55rem;
+  }
+
+  .our-services-title {
+    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    color: #0f1f3d;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0 auto 0.9rem auto;
+  }
+
+  .our-services-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .our-services-divider span {
+    display: block;
+    width: 46px;
+    height: 2.5px;
+    background-color: #1592c4;
+  }
+
+  .our-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2.15rem;
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .our-service-card {
+    background-color: #eaf6fd;
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .our-service-card-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #dbeafe;
+  }
+
+  .our-service-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .our-service-card-body {
+    background-color: #eaf6fd;
+    padding: 1.45rem 1.4rem 1.6rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .our-service-card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #0f1f3d;
+    line-height: 1.35;
+    margin: 0 0 0.65rem 0;
+    letter-spacing: -0.01em;
+  }
+
+  .our-service-card-desc {
+    font-size: 0.84rem;
+    color: #5b6878;
+    line-height: 1.58;
+    margin: 0 0 1.2rem 0;
+  }
+
+  .our-service-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #1592c4;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .our-service-arrow {
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  .our-service-card-link:hover {
+    color: #0d6f96;
+  }
+
+  .our-service-card-link:hover .our-service-arrow {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 960px) {
+    .our-services-grid {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 1.5rem;
+      row-gap: 2rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .our-services-section {
+      padding: 3.5rem 1.25rem 4rem 1.25rem;
+    }
+
+    .our-services-grid {
+      grid-template-columns: 1fr;
+      row-gap: 1.75rem;
+    }
+  }
+</style>

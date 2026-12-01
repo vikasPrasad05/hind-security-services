@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const blogCards = [
+  {
+    title: "Specialized Guarding",
+    desc: "Our trained security professionals do more than guard premises- they create safer environments that enable businesses to operate with confidence. Every deployment is tailored to your operational requirements, with customized security plans, site-specific instructions, and clearly defined post responsibilities.",
+    image: "/images/service_guard_duo.jpg",
+    href: "/services"
+  },
+  {
+    title: "Escort guarding",
+    desc: "Organizations need reliable security support when employees, visitors, and executives move through workplaces, particularly during late-night shifts, site visits, or within restricted areas. Ensuring safe movement, effective coordination, and proper visibility of escort assignments can be a challenge without a structured security solution.",
+    image: "/images/hero_turnstile.jpg",
+    href: "/services"
+  },
+  {
+    title: "Electronic Security",
+    desc: "As security environments become more complex, organizations need more than standalone systems. Disconnected technologies, limited visibility, system downtime, and delayed responses can create vulnerabilities. Businesses need integrated, intelligent, and reliable security solutions that work continuously.",
+    image: "/images/control_room.jpg",
+    href: "/services"
+  }
+];
+---
+
+<BaseLayout
+  title="Blogs & Solutions | Hind Security Services"
+  description="Security services tailored for Diplomatic Institutions - Specialized Guarding, Escort guarding, and Electronic Security."
+>
+  <section class="sec-blogs-section">
+    <div class="sec-blogs-container">
+      <div class="sec-blogs-header">
+        <div class="sec-blogs-eyebrow">Blogs</div>
+        <h1 class="sec-blogs-title">
+          Security services tailored for<br />
+          Diplomatic Institutions
+        </h1>
+        <p class="sec-blogs-sub">
+          Securitas designs security solutions that support the specific needs of diplomatic areas. We combine trained officers, technology, and procedures that respect protocol and protect people and missions.
+        </p>
+      </div>
+
+      <div class="sec-blogs-grid" id="secBlogsGrid">
+        {blogCards.map((card) => (
+          <article class="sec-blog-card">
+            <div class="sec-blog-img">
+              <img src={card.image} alt={card.title} loading="lazy" />
+            </div>
+            <div class="sec-blog-body">
+              <h2 class="sec-blog-card-title">{card.title}</h2>
+              <p class="sec-blog-card-desc">{card.desc}</p>
+              <a href={card.href} class="sec-blog-btn">Explore our Blogs</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="sec-blogs-nav">
+        <button type="button" class="sec-blog-nav-btn prev" id="secBlogPrev" aria-label="Previous">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="sec-blog-nav-btn next" id="secBlogNext" aria-label="Next">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sec-blogs-section {
+    background-color: #ffffff;
+    padding: 4.5rem 1.5rem 5.5rem 1.5rem;
+  }
+
+  .sec-blogs-container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .sec-blogs-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .sec-blogs-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0b1926;
+    margin-bottom: 0.65rem;
+  }
+
+  .sec-blogs-title {
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    font-weight: 600;
+    color: #0b1926;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.9rem 0;
+  }
+
+  .sec-blogs-sub {
+    font-size: 0.88rem;
+    color: #4d5c6b;
+    line-height: 1.62;
+    max-width: 500px;
+    margin: 0;
+  }
+
+  .sec-blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .sec-blog-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .sec-blog-card:hover {
+    box-shadow: 0 14px 32px rgba(0, 29, 49, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .sec-blog-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+  .sec-blog-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .sec-blog-body {
+    padding: 1.5rem 1.35rem 1.75rem 1.35rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sec-blog-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #0b1926;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.35;
+  }
+
+  .sec-blog-card-desc {
+    font-size: 0.8rem;
+    color: #4d5c6b;
+    line-height: 1.58;
+    margin: 0 0 1.75rem 0;
+    flex: 1;
+  }
+
+  .sec-blog-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    margin-top: auto;
+    border: 1px solid #0b1926;
+    color: #0b1926;
+    background-color: #ffffff;
+    border-radius: 9999px;
+    padding: 0.65rem 1.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .sec-blog-btn:hover {
+    background-color: #001d31;
+    border-color: #001d31;
+    color: #ffffff;
+  }
+
+  .sec-blogs-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .sec-blog-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .sec-blog-nav-btn.prev {
+    background-color: #f3f4f6;
+    color: #9ca3af;
+  }
+
+  .sec-blog-nav-btn.next {
+    background-color: #001d31;
+    color: #ffffff;
+  }
+
+  .sec-blog-nav-btn:hover {
+    transform: scale(1.06);
+  }
+
+  @media (max-width: 960px) {
+    .sec-blogs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sec-blogs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

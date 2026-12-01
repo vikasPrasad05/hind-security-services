@@ -1,0 +1,474 @@
+---
+const clients = [
+  "Standard Chartered",
+  "Walmart",
+  "SIEMENS",
+  "PVR CINEMAS",
+  "Coca-Cola",
+  "SAMSUNG",
+  "P&G"
+];
+
+const industries = [
+  {
+    num: "01",
+    title: "Banking & Financial Services",
+    desc: "Secure and seamless environments for a stronger financial ecosystem.",
+    image: "/images/electronic_access.jpg"
+  },
+  {
+    num: "02",
+    title: "Healthcare",
+    desc: "Clean, secure and compliant environments for better care.",
+    image: "/images/service_female_guards.jpg"
+  },
+  {
+    num: "03",
+    title: "IT Parks & Data Centres",
+    desc: "Security, uptime and facility support for the digital backbone.",
+    image: "/images/corporate_security_guard.jpg"
+  },
+  {
+    num: "04",
+    title: "Manufacturing & Industrial",
+    desc: "Production facilities, industrial units and special economic zones.",
+    image: "/images/sector_solutions_guard.png"
+  },
+  {
+    num: "05",
+    title: "Retail & Consumer",
+    desc: "Retail chains, shopping malls and consumer-facing spaces.",
+    image: "/images/service_guard_duo.jpg"
+  },
+  {
+    num: "06",
+    title: "Logistics & Warehousing",
+    desc: "Warehouses, distribution hubs and supply chain networks.",
+    image: "/images/service_male_patrol.jpg"
+  },
+  {
+    num: "07",
+    title: "Aviation",
+    desc: "Airports, terminals and aviation service providers.",
+    image: "/images/armed_security_officer.png"
+  },
+  {
+    num: "08",
+    title: "Education",
+    desc: "Schools, universities and campus environments.",
+    image: "/images/industry_education.jpg"
+  }
+];
+---
+
+<!-- Our Clients Strip -->
+<section class="pg-clients-strip">
+  <div class="pg-clients-header">
+    <span>◇</span> OUR CLIENTS
+  </div>
+  <div class="pg-clients-marquee">
+    <div class="pg-clients-track">
+      {[...clients, ...clients].map((name) => (
+        <div class="pg-client-wordmark">{name}</div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Industries We Serve Carousel -->
+<section class="pg-industries-section" id="industries">
+  <div class="pg-industries-container">
+    <div class="pg-industries-header">
+      <div class="pg-ind-eyebrow">
+        <span>◇</span> INDUSTRIES WE SERVE
+      </div>
+      <h2 class="pg-ind-title">
+        Securing Diverse Industries Through<br />
+        a Pan-India Operational Network
+      </h2>
+      <p class="pg-ind-sub">
+        Specialist teams who understand the operational, regulatory and service demands of<br />
+        every sector.
+      </p>
+    </div>
+
+    <div class="pg-ind-carousel-wrap">
+      <div class="pg-ind-track" id="pgIndTrack">
+        {industries.map((ind) => (
+          <a href="/services" class="pg-ind-item">
+            <div class="pg-ind-card">
+              <img src={ind.image} alt={ind.title} loading="lazy" />
+              <div class="pg-ind-overlay"></div>
+              <div class="pg-ind-card-bottom">
+                <div class="pg-ind-meta">
+                  <div class="pg-ind-num">
+                    {ind.num} <span class="pg-ind-dash"></span>
+                  </div>
+                  <h3>{ind.title}</h3>
+                </div>
+                <span class="pg-ind-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </span>
+              </div>
+            </div>
+            <p class="pg-ind-desc">{ind.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom Carousel Controls -->
+    <div class="pg-ind-controls">
+      <button type="button" class="pg-ind-nav-btn" id="pgIndPrev" aria-label="Previous Industries">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </button>
+
+      <div class="pg-ind-dots" id="pgIndDots">
+        {industries.map((_, idx) => (
+          <button
+            type="button"
+            class={`pg-ind-dot ${idx === 0 ? 'active' : ''}`}
+            data-ind-dot={idx}
+            aria-label={`Slide ${idx + 1}`}
+          ></button>
+        ))}
+      </div>
+
+      <button type="button" class="pg-ind-nav-btn" id="pgIndNext" aria-label="Next Industries">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pg-clients-strip {
+    background-color: #ffffff;
+    padding: 2.25rem 0 2.75rem 0;
+    overflow: hidden;
+  }
+
+  .pg-clients-header {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #005288;
+    margin-bottom: 1.75rem;
+  }
+
+  .pg-clients-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .pg-clients-track {
+    display: flex;
+    align-items: center;
+    gap: 4.5rem;
+    width: max-content;
+    animation: pgMarquee 26s linear infinite;
+  }
+
+  .pg-clients-marquee:hover .pg-clients-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes pgMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .pg-client-wordmark {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #687787;
+    opacity: 0.72;
+    white-space: nowrap;
+    user-select: none;
+    transition: opacity 0.25s ease, color 0.25s ease;
+  }
+
+  .pg-client-wordmark:hover {
+    opacity: 1;
+    color: #001d31;
+  }
+
+  /* Industries We Serve */
+  .pg-industries-section {
+    background-color: #f2f7fb;
+    padding: 6.5rem 0 5.5rem 0;
+  }
+
+  .pg-industries-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .pg-industries-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 3.75rem auto;
+  }
+
+  .pg-ind-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #005288;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .pg-ind-title {
+    font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+    font-weight: 700;
+    color: #0b1926;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.95rem 0;
+  }
+
+  .pg-ind-sub {
+    font-size: 0.96rem;
+    color: #4d5c6b;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .pg-ind-carousel-wrap {
+    overflow: hidden;
+    margin-bottom: 2.75rem;
+  }
+
+  .pg-ind-track {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.5rem;
+  }
+
+  .pg-ind-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-ind-item {
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+    scroll-snap-align: start;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 960px) {
+    .pg-ind-item {
+      flex: 0 0 calc((100% - 1.5rem) / 2);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .pg-ind-item {
+      flex: 0 0 100%;
+    }
+  }
+
+  .pg-ind-card {
+    position: relative;
+    height: 310px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background-color: #001829;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .pg-ind-item:hover .pg-ind-card {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 29, 49, 0.16);
+  }
+
+  .pg-ind-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+
+  .pg-ind-item:hover .pg-ind-card img {
+    transform: scale(1.07);
+  }
+
+  .pg-ind-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 20, 34, 0.05) 35%,
+      rgba(0, 20, 34, 0.88) 100%
+    );
+  }
+
+  .pg-ind-card-bottom {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pg-ind-num {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0.25rem;
+  }
+
+  .pg-ind-dash {
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .pg-ind-card-bottom h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.28;
+  }
+
+  .pg-ind-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .pg-ind-item:hover .pg-ind-arrow {
+    background-color: #ffffff;
+    color: #001d31;
+    transform: translateX(2px);
+  }
+
+  .pg-ind-desc {
+    font-size: 0.84rem;
+    color: #4d5c6b;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Controls */
+  .pg-ind-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .pg-ind-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #bdd0e2;
+    background: #ffffff;
+    color: #003d66;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pg-ind-nav-btn:hover {
+    background-color: #005288;
+    border-color: #005288;
+    color: #ffffff;
+  }
+
+  .pg-ind-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .pg-ind-dot {
+    width: 10px;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: #c5d6e6;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .pg-ind-dot.active {
+    width: 24px;
+    background-color: #003d66;
+  }
+</style>
+
+<script>
+  const track = document.getElementById('pgIndTrack');
+  const prevBtn = document.getElementById('pgIndPrev');
+  const nextBtn = document.getElementById('pgIndNext');
+  const dots = document.querySelectorAll('[data-ind-dot]');
+  function getStepWidth() {
+    const firstCard = track?.querySelector('.pg-ind-item') as HTMLElement | null;
+    return firstCard ? firstCard.offsetWidth + 24 : 320;
+  }
+
+  function setActiveDot(idx) {
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    track?.scrollBy({ left: -getStepWidth(), behavior: 'smooth' });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    track?.scrollBy({ left: getStepWidth(), behavior: 'smooth' });
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      track?.scrollTo({ left: idx * getStepWidth(), behavior: 'smooth' });
+      setActiveDot(idx);
+    });
+  });
+
+  track?.addEventListener('scroll', () => {
+    const idx = Math.min(dots.length - 1, Math.round(track.scrollLeft / getStepWidth()));
+    setActiveDot(idx);
+  });
+</script>
+

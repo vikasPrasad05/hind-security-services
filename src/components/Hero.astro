@@ -1,145 +1,421 @@
 ---
 const slides = [
   {
-    image: '/images/slider_3.png',
-    title: 'Advanced Surveillance &',
-    highlight: 'Control Room Monitoring',
-    description: 'State-of-the-art control rooms with 24/7 CCTV monitoring, alarm response, and real-time incident management to keep you safe at all times.',
+    eyebrow: "PEOPLE  •  TECHNOLOGY  •  RESPONSE",
+    titleLine1: "Excellence in Every",
+    titleLine2: "Security Detail",
+    desc: "From on-ground expertise to integrated security solutions, we deliver dependable protection with consistency and care.",
+    image: "/images/hero_concierge.jpg",
+    metrics: [
+      { num: "31+", label: "Years of Experience" },
+      { num: "3,100+", label: "Clients" },
+      { num: "400+", label: "Cities | 29 States" }
+    ]
   },
   {
-    image: '/images/slider_2.png',
-    title: 'Professional Security',
-    highlight: 'Guards On Duty',
-    description: 'Our trained and licensed security personnel provide round-the-clock protection for your business, events, and premises with utmost professionalism.',
+    eyebrow: "PEOPLE  •  TECHNOLOGY  •  RESPONSE",
+    titleLine1: "Security That",
+    titleLine2: "Never Stands Still",
+    desc: "Protect your operations with integrated intelligence-led security solutions. Trusted by enterprises across India for over 30 years.",
+    image: "/images/hero_turnstile.jpg",
+    metrics: [
+      { num: "1,00,000+", label: "Trained Personnel" },
+      { num: "3,100+", label: "Clients Served" },
+      { num: "31+", label: "Years in Security" }
+    ]
   },
   {
-    image: '/images/slider_team.jpg',
-    title: 'Protecting Your Future With',
-    highlight: 'Precision & Technology',
-    description: 'From 24/7 GPS-tracked mobile patrols and Grade A1 monitoring to licensed static guards and autonomous solar CCTV trailers, Security Services delivers unmatched protection.',
-  },
+    eyebrow: "AI SURVEILLANCE  •  24/7 COMMAND  •  CONTROL",
+    titleLine1: "Smart Man-Tech",
+    titleLine2: "Protection At Scale",
+    desc: "Combining PSARA-licensed security personnel with real-time CCTV analytics, GPS patrol tracking, and rapid incident dispatch.",
+    image: "/images/hero_security_stop.jpg",
+    position: "center 12%",
+    metrics: [
+      { num: "24/7", label: "Command Centre" },
+      { num: "19,000+", label: "Sites Secured" },
+      { num: "78+", label: "India Offices" }
+    ]
+  }
 ];
 ---
 
-<section class="hero-slider" id="hero-slider">
-  <div class="hero-split">
-    <!-- Left Side: Text Content -->
-    <div class="hero-left">
-      {slides.map((slide, index) => (
-        <div class={`hero-text-slide ${index === 0 ? 'active' : ''}`} data-text-index={index}>
-          <h1>
-            {slide.title} <span>{slide.highlight}</span>
-          </h1>
-          <p class="hero-lead">{slide.description}</p>
-        </div>
-      ))}
-    </div>
-
-    <!-- Right Side: Image Slider -->
-    <div class="hero-right">
-      {slides.map((slide, index) => (
-        <div class={`hero-img-slide ${index === 0 ? 'active' : ''}`} data-img-index={index}>
-          <img src={slide.image} alt={slide.highlight} loading={index === 0 ? 'eager' : 'lazy'} />
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <!-- Bottom Center Line Indicators -->
-  <div class="hero-indicators" role="tablist" aria-label="Slide navigation">
-    {slides.map((_, index) => (
-      <button
-        class={`hero-indicator-line ${index === 0 ? 'active' : ''}`}
-        data-slide-index={index}
-        aria-label={`Go to slide ${index + 1}`}
-        role="tab"
-        aria-selected={index === 0 ? 'true' : 'false'}
-      ></button>
+<div class="pg-hero-outer">
+<section class="pg-hero" id="hero">
+  <!-- Slides Background -->
+  <div class="pg-hero-slides" id="pgHeroSlides">
+    {slides.map((slide, idx) => (
+      <div class={`pg-hero-slide ${idx === 0 ? 'active' : ''}`} data-slide={idx}>
+        <img src={slide.image} alt={`${slide.titleLine1} ${slide.titleLine2}`} style={slide.position ? `object-position: ${slide.position};` : undefined} />
+        <div class="pg-hero-overlay"></div>
+      </div>
     ))}
   </div>
+
+  <!-- Foreground Content -->
+  <div class="pg-hero-container">
+    <div class="pg-hero-content">
+      <div class="pg-hero-eyebrow" id="pgHeroEyebrow">
+        <span class="pg-hero-line"></span>
+        <span id="pgHeroEyebrowText">{slides[0].eyebrow}</span>
+      </div>
+
+      <h1 class="pg-hero-title" id="pgHeroTitle">
+        <span id="pgHeroTitle1">{slides[0].titleLine1}</span><br />
+        <span id="pgHeroTitle2">{slides[0].titleLine2}</span>
+      </h1>
+
+      <p class="pg-hero-desc" id="pgHeroDesc">
+        {slides[0].desc}
+      </p>
+
+      <div class="pg-hero-ctas">
+        <a href="/services" class="pg-hero-btn-primary">EXPLORE SERVICES</a>
+        <button type="button" class="pg-hero-btn-outline" data-quote-trigger>SPEAK WITH OUR TEAM</button>
+      </div>
+
+      <div class="pg-hero-metrics" id="pgHeroMetrics">
+        <div class="pg-metric">
+          <div class="pg-metric-num" id="pgMetricNum0">{slides[0].metrics[0].num}</div>
+          <div class="pg-metric-label" id="pgMetricLbl0">{slides[0].metrics[0].label}</div>
+        </div>
+        <div class="pg-metric-divider"></div>
+        <div class="pg-metric">
+          <div class="pg-metric-num" id="pgMetricNum1">{slides[0].metrics[1].num}</div>
+          <div class="pg-metric-label" id="pgMetricLbl1">{slides[0].metrics[1].label}</div>
+        </div>
+        <div class="pg-metric-divider"></div>
+        <div class="pg-metric">
+          <div class="pg-metric-num" id="pgMetricNum2">{slides[0].metrics[2].num}</div>
+          <div class="pg-metric-label" id="pgMetricLbl2">{slides[0].metrics[2].label}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Right Slider Controls -->
+    <div class="pg-hero-controls">
+      <div class="pg-hero-counter">
+        <span class="pg-counter-current" id="pgSlideCurrent">01</span>
+        <span class="pg-counter-total">/ 03</span>
+      </div>
+      <div class="pg-hero-arrows">
+        <button type="button" class="pg-hero-arrow" id="pgHeroPrev" aria-label="Previous Slide">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="pg-hero-arrow" id="pgHeroNext" aria-label="Next Slide">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 </section>
+</div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const slider = document.getElementById('hero-slider');
-    if (!slider) return;
+<style>
+  .pg-hero-outer {
+    background-color: #ffffff;
+    padding: 12px 14px 12px 14px;
+  }
 
-    const textSlides = slider.querySelectorAll('.hero-text-slide');
-    const imgSlides = slider.querySelectorAll('.hero-img-slide');
-    const indicatorLines = slider.querySelectorAll('.hero-indicator-line');
+  .pg-hero {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    height: calc(100vh - 116px);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #16181d;
+  }
 
-    let currentIndex = 0;
-    const totalSlides = textSlides.length;
-    const autoPlayInterval = 5000;
-    let autoPlayTimer: ReturnType<typeof setInterval> | null = null;
+  .pg-hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
 
-    function goToSlide(index: number) {
-      textSlides[currentIndex]?.classList.remove('active');
-      imgSlides[currentIndex]?.classList.remove('active');
-      if (indicatorLines[currentIndex]) {
-        indicatorLines[currentIndex].classList.remove('active');
-        indicatorLines[currentIndex].setAttribute('aria-selected', 'false');
-      }
+  .pg-hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+    transform: scale(1.03);
+    transition: opacity 0.85s ease, visibility 0.85s ease, transform 6s ease;
+    pointer-events: none;
+  }
 
-      currentIndex = (index + totalSlides) % totalSlides;
+  .pg-hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 2;
+  }
 
-      textSlides[currentIndex]?.classList.add('active');
-      imgSlides[currentIndex]?.classList.add('active');
-      if (indicatorLines[currentIndex]) {
-        indicatorLines[currentIndex].classList.add('active');
-        indicatorLines[currentIndex].setAttribute('aria-selected', 'true');
-      }
+  .pg-hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
+  .pg-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(15, 16, 22, 0.86) 0%,
+      rgba(15, 16, 22, 0.6) 45%,
+      rgba(15, 16, 22, 0.12) 100%
+    );
+  }
+
+  .pg-hero-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 3.5rem 2.5rem 3rem 2.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .pg-hero-content {
+    max-width: 560px;
+  }
+
+  .pg-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    margin-bottom: 1.15rem;
+  }
+
+  .pg-hero-line {
+    display: inline-block;
+    width: 28px;
+    height: 1.5px;
+    background-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .pg-hero-title {
+    font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .pg-hero-desc {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.65;
+    margin: 0 0 2rem 0;
+    max-width: 450px;
+  }
+
+  .pg-hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.75rem;
+  }
+
+  .pg-hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #001d31;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 1.75rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pg-hero-btn-primary:hover {
+    background-color: #e5f0fa;
+    transform: translateY(-2px);
+  }
+
+  .pg-hero-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 1.75rem;
+    border-radius: 3px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pg-hero-btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .pg-hero-metrics {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .pg-metric-num {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 0.2rem;
+  }
+
+  .pg-metric-label {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+  }
+
+  .pg-metric-divider {
+    width: 1px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .pg-hero-controls {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 2.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  .pg-hero-counter {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.06em;
+  }
+
+  .pg-counter-current {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .pg-hero-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pg-hero-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(15, 16, 22, 0.35);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pg-hero-arrow:hover {
+    background-color: #ffffff;
+    color: #001d31;
+    border-color: #ffffff;
+    transform: scale(1.06);
+  }
+
+  @media (max-width: 768px) {
+    .pg-hero {
+      height: auto;
+      min-height: 580px;
+      padding-bottom: 4.5rem;
     }
 
-    function nextSlide() {
-      goToSlide(currentIndex + 1);
+    .pg-hero-controls {
+      bottom: 1.25rem;
+      right: 1.5rem;
     }
 
-    function startAutoPlay() {
-      stopAutoPlay();
-      autoPlayTimer = setInterval(nextSlide, autoPlayInterval);
+    .pg-metric-divider {
+      display: none;
     }
 
-    function stopAutoPlay() {
-      if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-      }
+    .pg-hero-metrics {
+      gap: 1.25rem 2rem;
     }
+  }
+</style>
 
-    // Click indicators to jump to slide
-    indicatorLines.forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        goToSlide(idx);
-        startAutoPlay();
-      });
+<script define:vars={{ slides }}>
+  let current = 0;
+  const slideEls = document.querySelectorAll('.pg-hero-slide');
+  const eyebrowText = document.getElementById('pgHeroEyebrowText');
+  const title1 = document.getElementById('pgHeroTitle1');
+  const title2 = document.getElementById('pgHeroTitle2');
+  const desc = document.getElementById('pgHeroDesc');
+  const counterEl = document.getElementById('pgSlideCurrent');
+  const prevBtn = document.getElementById('pgHeroPrev');
+  const nextBtn = document.getElementById('pgHeroNext');
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slideEls.forEach((el, i) => {
+      el.classList.toggle('active', i === current);
     });
+    const s = slides[current];
+    if (eyebrowText) eyebrowText.textContent = s.eyebrow;
+    if (title1) title1.textContent = s.titleLine1;
+    if (title2) title2.textContent = s.titleLine2;
+    if (desc) desc.textContent = s.desc;
+    if (counterEl) counterEl.textContent = `0${current + 1}`;
+    s.metrics.forEach((m, i) => {
+      const nEl = document.getElementById(`pgMetricNum${i}`);
+      const lEl = document.getElementById(`pgMetricLbl${i}`);
+      if (nEl) nEl.textContent = m.num;
+      if (lEl) lEl.textContent = m.label;
+    });
+  }
 
-    // Touch/swipe on image side
-    const rightSide = slider.querySelector('.hero-right');
-    let touchStartX = 0;
-
-    rightSide?.addEventListener('touchstart', (e: TouchEvent) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    rightSide?.addEventListener('touchend', (e: TouchEvent) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) {
-        if (diff > 0) {
-          goToSlide(currentIndex + 1);
-        } else {
-          goToSlide(currentIndex - 1);
-        }
-        startAutoPlay();
-      }
-    }, { passive: true });
-
-    // Pause on hover
-    slider.addEventListener('mouseenter', stopAutoPlay);
-    slider.addEventListener('mouseleave', startAutoPlay);
-
-    // Start
-    startAutoPlay();
+  prevBtn?.addEventListener('click', () => {
+    showSlide(current - 1);
+    resetTimer();
   });
+
+  nextBtn?.addEventListener('click', () => {
+    showSlide(current + 1);
+    resetTimer();
+  });
+
+  let timer = setInterval(() => showSlide(current + 1), 5500);
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => showSlide(current + 1), 5500);
+  }
 </script>

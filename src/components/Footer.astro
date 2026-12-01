@@ -1,80 +1,441 @@
 ---
-import { siteInfo, navigation } from '../data/siteData';
+import { siteInfo } from '../data/siteData';
 ---
 
-<!-- Footer Main -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <!-- Col 1: Brand Info -->
-      <div>
-        <div class="brand-logo" style="margin-bottom: 1.25rem;">
-          <img src="/images/logo.png" alt="Hind Security Services" class="site-logo-img" />
-          <div class="logo-text">
-            <span class="logo-title" style="color: #ffffff;">HIND <span style="color: var(--primary-red);">SECURITY</span></span>
-            <span class="logo-sub" style="color: var(--gray-400);">Security Services</span>
-          </div>
+<!-- Top Newsletter Strip (Screenshot 7) -->
+<section class="pg-newsletter-strip" id="newsletter">
+  <div class="pg-newsletter-container">
+    <div class="pg-newsletter-left">
+      <div class="pg-newsletter-eyebrow">
+        <span class="pg-newsletter-line"></span>
+        IN THE NEWS
+      </div>
+      <h2 class="pg-newsletter-heading">
+        Latest Updates From <span>Hind Security</span>
+      </h2>
+      <p class="pg-newsletter-sub">
+        Stay informed with our latest news, insights and milestones.
+      </p>
+    </div>
+
+    <div class="pg-newsletter-right">
+      <form class="pg-newsletter-form" id="newsletterForm">
+        <div class="pg-newsletter-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+            aria-label="Email address"
+          />
+          <button type="submit" class="pg-newsletter-submit">Submit</button>
         </div>
+        <div class="pg-newsletter-note" id="newsletterStatus">No spams. Just what matters.</div>
+      </form>
+    </div>
+  </div>
+  <!-- Subtle decorative envelope graphic on far right -->
+  <div class="pg-newsletter-envelope" aria-hidden="true">
+    <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+      <rect x="18" y="34" width="84" height="58" rx="8" fill="#ffffff" stroke="#cce3f2" stroke-width="2" transform="rotate(-10 60 63)" />
+      <path d="M22 42L60 68L98 34" stroke="#2b7cb3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-10 60 63)" />
+    </svg>
+  </div>
+</section>
 
-        <p style="font-size: 0.875rem; color: var(--gray-400); line-height: 1.6; margin-bottom: 1.5rem;">
-          Hind Security Services provides full-spectrum physical guarding, mobile patrols, electronic surveillance, and rapid incident response services.
+<!-- Main Deep Plum Footer -->
+<footer class="pg-footer">
+  <div class="pg-footer-container">
+    <div class="pg-footer-grid">
+      <!-- Col 1: Brand -->
+      <div class="pg-footer-brand">
+        <a href="/" class="pg-footer-logo">
+          <img src="/images/logo.png" alt="Hind Security Services" />
+          <span>Hind Security</span>
+        </a>
+        <p class="pg-footer-desc">
+          We are passionate about taking on challenges and creating new opportunities in the security sector.
         </p>
-
-        <div style="font-size: 0.8rem; color: var(--gray-400); display: flex; flex-direction: column; gap: 0.35rem;">
-          <div><strong>Contact Person:</strong> {siteInfo.director}</div>
-          <div><strong>Address:</strong> {siteInfo.address}</div>
-        </div>
-      </div>
-
-      <!-- Col 2: Services -->
-      <div class="footer-col">
-        <h4>Services</h4>
-        <ul>
-          {navigation.services.map((s) => (
-            <li><a href="/services">{s.title}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Col 3: Quick Links -->
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About Us</a></li>
-          <li><a href="/services">Our Services</a></li>
-          <li><a href="/agency">Agency</a></li>
-          <li><a href="/contact">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <!-- Col 5: NOC & Contact -->
-      <div class="footer-col">
-        <h4>National Dispatch</h4>
-        <p style="font-size: 0.85rem; color: var(--gray-400); margin-bottom: 1rem;">
-          24/7 Grade A1 Control Room monitoring and incident dispatch across all Australian states and territories.
-        </p>
-        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
-          <a href={`tel:${siteInfo.phone.replace(/\s+/g, '')}`} style="display: flex; align-items: center; gap: 0.5rem; color: #ffffff; font-weight: 700;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            {siteInfo.phone}
+        <div class="pg-footer-socials">
+          <a href="#" aria-label="Facebook" class="pg-social-circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
           </a>
-          <a href={`mailto:${siteInfo.email}`} style="display: flex; align-items: center; gap: 0.5rem; color: var(--gray-300);">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            {siteInfo.email}
+          <a href="#" aria-label="X" class="pg-social-circle">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="pg-social-circle">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="pg-social-circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#001d31"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Group -->
+      <div class="pg-footer-col">
+        <h4>Group</h4>
+        <div class="pg-footer-col-line"></div>
+        <ul>
+          <li><a href="/"><span>&rsaquo;</span> Home</a></li>
+          <li><a href="/about"><span>&rsaquo;</span> About Us</a></li>
+          <li><a href="/services"><span>&rsaquo;</span> Solutions</a></li>
+          <li><a href="/contact"><span>&rsaquo;</span> Career</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Solutions -->
+      <div class="pg-footer-col">
+        <h4>Solutions</h4>
+        <div class="pg-footer-col-line"></div>
+        <ul>
+          <li><a href="/services"><span>&rsaquo;</span> Integrated Security</a></li>
+          <li><a href="/services"><span>&rsaquo;</span> Man Tech Security</a></li>
+          <li><a href="/services"><span>&rsaquo;</span> Value Added Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact -->
+      <div class="pg-footer-col pg-footer-contact">
+        <h4>Contact</h4>
+        <div class="pg-footer-col-line"></div>
+        <div class="pg-contact-list">
+          <div class="pg-contact-item">
+            <span class="pg-contact-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+            </span>
+            <span>{siteInfo.address}</span>
+          </div>
+          <a href={`mailto:${siteInfo.email}`} class="pg-contact-item">
+            <span class="pg-contact-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <span>{siteInfo.email}</span>
+          </a>
+          <a href={`tel:${siteInfo.phone.replace(/\s+/g, '')}`} class="pg-contact-item">
+            <span class="pg-contact-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </span>
+            <span>{siteInfo.phone}</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Bar & Accreditations -->
-    <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-      <div>
-        © {new Date().getFullYear()} Hind Security Services. All Rights Reserved.
-      </div>
-      <div style="font-size: 0.82rem; color: var(--gray-400);">
-        Design &amp; Developed by <a href="https://davlabs.in" target="_blank" rel="noopener noreferrer" style="color: #c5762a; text-decoration: none; font-weight: 600;">Davlabs.in</a>
-      </div>
+    <div class="pg-footer-bottom">
+      &copy; {new Date().getFullYear()} Hind Security Services. All rights reserved.
     </div>
   </div>
 </footer>
+
+<style>
+  .pg-newsletter-strip {
+    position: relative;
+    background: linear-gradient(90deg, #f4f8fc 0%, #eef5fb 75%, #e3eff9 100%);
+    padding: 3.25rem 1.5rem;
+    overflow: hidden;
+    border-top: 1px solid #dce6f0;
+  }
+
+  .pg-newsletter-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pg-newsletter-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #005288;
+    margin-bottom: 0.55rem;
+  }
+
+  .pg-newsletter-line {
+    display: inline-block;
+    width: 24px;
+    height: 1.5px;
+    background-color: #9bc2dc;
+  }
+
+  .pg-newsletter-heading {
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    font-weight: 700;
+    color: #0b1926;
+    margin: 0 0 0.4rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .pg-newsletter-heading span {
+    color: #005288;
+  }
+
+  .pg-newsletter-sub {
+    font-size: 0.85rem;
+    color: #4d5c6b;
+    margin: 0;
+  }
+
+  .pg-newsletter-right {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .pg-newsletter-input-wrap {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 9999px;
+    padding: 0.35rem 0.35rem 0.35rem 1.15rem;
+    box-shadow: 0 8px 25px rgba(0, 29, 49, 0.08);
+    border: 1px solid #dce6f0;
+    gap: 0.6rem;
+  }
+
+  .pg-newsletter-input-wrap svg {
+    color: #687787;
+    flex-shrink: 0;
+  }
+
+  .pg-newsletter-input-wrap input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.84rem;
+    color: #0b1926;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pg-newsletter-submit {
+    background: linear-gradient(135deg, #005288 0%, #003659 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 0.65rem 1.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .pg-newsletter-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 82, 136, 0.35);
+  }
+
+  .pg-newsletter-note {
+    font-size: 0.72rem;
+    color: #687787;
+    margin-top: 0.55rem;
+    padding-left: 0.75rem;
+  }
+
+  .pg-newsletter-envelope {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  /* Main Footer */
+  .pg-footer {
+    background-color: #001d31;
+    color: #ffffff;
+    padding: 4.5rem 1.5rem 0 1.5rem;
+  }
+
+  .pg-footer-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .pg-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr 1.35fr;
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .pg-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    margin-bottom: 1.15rem;
+  }
+
+  .pg-footer-logo img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .pg-footer-logo span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .pg-footer-desc {
+    font-size: 0.83rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.65;
+    margin: 0 0 1.5rem 0;
+    max-width: 280px;
+  }
+
+  .pg-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .pg-social-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #001d31;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .pg-social-circle:hover {
+    transform: translateY(-2px);
+    background-color: #e5f0fa;
+  }
+
+  .pg-footer-col h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.65rem 0;
+  }
+
+  .pg-footer-col-line {
+    width: 26px;
+    height: 1.5px;
+    background-color: rgba(255, 255, 255, 0.28);
+    margin-bottom: 1.15rem;
+  }
+
+  .pg-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pg-footer-col ul a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.83rem;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pg-footer-col ul a:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+  }
+
+  .pg-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pg-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .pg-contact-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #001d31;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pg-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.35rem 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  @media (max-width: 960px) {
+    .pg-newsletter-container {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pg-newsletter-right {
+      max-width: 100%;
+    }
+
+    .pg-footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.25rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .pg-footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-newsletter-envelope {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('newsletterForm') as HTMLFormElement | null;
+  const status = document.getElementById('newsletterStatus');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (status) {
+      status.textContent = 'Thank you for subscribing! Updates will arrive in your inbox.';
+      status.style.color = '#005288';
+      status.style.fontWeight = '600';
+    }
+    form.reset();
+  });
+</script>

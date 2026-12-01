@@ -8,14 +8,6 @@ const whyChooseStats = [
   { num: "200+", label: "Active Clients", desc: "Across industrial, corporate, and residential sectors" },
   { num: "24/7", label: "Operations Center", desc: "Round-the-clock monitoring and rapid incident dispatch" }
 ];
-
-const operationalProcess = [
-  { step: "01", title: "Site Risk Assessment", desc: "Our security consultants visit your premises to assess vulnerabilities, entry/exit points, high-risk zones, and operational hours to build a comprehensive threat profile." },
-  { step: "02", title: "Custom Security Plan", desc: "Based on the assessment, we design a tailored security deployment plan covering guard placement, patrol routes, CCTV positions, and emergency response protocols." },
-  { step: "03", title: "Personnel Selection & Training", desc: "Handpicked guards undergo site-specific training including access control procedures, emergency drills, client protocols, and cultural orientation before deployment." },
-  { step: "04", title: "Deployment & Active Monitoring", desc: "Guards are deployed with real-time GPS tracking, daily activity logs, and direct communication links to our 24/7 central command center for continuous oversight." },
-  { step: "05", title: "Reporting & Optimization", desc: "Monthly performance reports, incident analysis, client feedback reviews, and security plan optimization to ensure continuous improvement and threat adaptation." }
-];
 ---
 
 <BaseLayout
@@ -80,7 +72,7 @@ const operationalProcess = [
       <div class="about-values-grid about-stats-4col">
         {whyChooseStats.map((stat) => (
           <div style="text-align: center; padding: 2rem 1rem;">
-            <div style="font-size: 2.8rem; font-weight: 800; color: #c5762a; margin-bottom: 0.5rem; line-height: 1;">{stat.num}</div>
+            <div style="font-size: 2.8rem; font-weight: 800; color: #004889; margin-bottom: 0.5rem; line-height: 1;">{stat.num}</div>
             <div style="font-size: 1.1rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 0.35rem;">{stat.label}</div>
             <p style="font-size: 0.85rem; color: var(--gray-500); margin: 0;">{stat.desc}</p>
           </div>
@@ -126,27 +118,6 @@ const operationalProcess = [
   </section>
 
 
-  <!-- Operational Process -->
-  <section class="page-section">
-    <div class="container">
-      <div class="section-header">
-        <div class="badge-tag">How We Work</div>
-        <h2 class="section-title">Our 5-Step Security Deployment Process</h2>
-        <p class="section-desc">From initial consultation to continuous improvement — here's how Hind Security Services ensures seamless, reliable protection for your premises.</p>
-      </div>
-
-      <div class="service-benefits-grid">
-        {operationalProcess.map((proc) => (
-          <div class="service-benefit-card">
-            <div class="service-benefit-num">{proc.step}</div>
-            <h4 class="service-benefit-title">{proc.title}</h4>
-            <p class="service-benefit-text">{proc.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Core Values -->
   <section class="page-section" style="background: var(--gray-50);">
     <div class="container">
@@ -160,7 +131,6 @@ const operationalProcess = [
         <div class="about-value-card">
           <div class="about-value-header">
             <h3 class="about-value-title">Vigilance & Integrity</h3>
-            <div class="about-value-icon">🛡️</div>
           </div>
           <p class="about-value-desc">
             We operate with radical transparency. All patrol visits and guard checkpoints are verified electronically with digital GPS timestamps, daily activity reports, and client portal access for real-time visibility.
@@ -170,7 +140,6 @@ const operationalProcess = [
         <div class="about-value-card">
           <div class="about-value-header">
             <h3 class="about-value-title">Rapid Response</h3>
-            <div class="about-value-icon">⚡</div>
           </div>
           <p class="about-value-desc">
             In high-stakes security incidents, seconds count. Our 24/7 command center ensures instant alarm verification, rapid guard dispatch, and coordinated emergency response to minimize threat exposure time.
@@ -180,7 +149,6 @@ const operationalProcess = [
         <div class="about-value-card">
           <div class="about-value-header">
             <h3 class="about-value-title">Client Partnership</h3>
-            <div class="about-value-icon">🤝</div>
           </div>
           <p class="about-value-desc">
             We don't just supply guards — we become your trusted security partner. Dedicated account managers, regular security audits, monthly performance reports, and quarterly optimization reviews ensure continuous service excellence.
@@ -190,7 +158,6 @@ const operationalProcess = [
         <div class="about-value-card">
           <div class="about-value-header">
             <h3 class="about-value-title">Compliance First</h3>
-            <div class="about-value-icon">📋</div>
           </div>
           <p class="about-value-desc">
             Every operation strictly adheres to PSARA regulations, local labor laws, and industry best practices. Regular internal audits, documentation, and statutory compliance ensure zero legal risk for our clients.
@@ -200,7 +167,6 @@ const operationalProcess = [
         <div class="about-value-card">
           <div class="about-value-header">
             <h3 class="about-value-title">Continuous Improvement</h3>
-            <div class="about-value-icon">🎯</div>
           </div>
           <p class="about-value-desc">
             Security threats evolve, and so do we. Regular threat assessments, technology upgrades, guard retraining programs, and feedback-driven service enhancements keep our protection standards ahead of emerging risks.
@@ -210,30 +176,11 @@ const operationalProcess = [
         <div class="about-value-card">
           <div class="about-value-header">
             <h3 class="about-value-title">People-Centric Culture</h3>
-            <div class="about-value-icon">👥</div>
           </div>
           <p class="about-value-desc">
             Happy guards deliver better security. We invest in fair wages, career growth opportunities, skill development, and a supportive work environment — because our people are our greatest asset in protecting yours.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="agency-cta-section">
-    <div class="container" style="text-align: center;">
-      <h2 style="color: #ffffff; font-size: 2rem; margin-bottom: 1rem;">Want to Know More About Our Services?</h2>
-      <p class="agency-cta-desc">
-        Schedule a free security consultation with our team. We'll assess your requirements and propose a tailored protection plan within 24 hours.
-      </p>
-      <div class="agency-cta-bottom-buttons">
-        <button class="btn btn-primary btn-lg" data-quote-trigger>
-          Request Free Consultation
-        </button>
-        <a href={`tel:${siteInfo.phone.replace(/\s+/g, '')}`} class="btn btn-emergency btn-lg">
-          Call {siteInfo.phone}
-        </a>
       </div>
     </div>
   </section>

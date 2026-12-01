@@ -1,32 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --primary-red: #c5762a;
-  --primary-red-hover: #a85f1c;
-  --primary-red-glow: rgba(197, 118, 42, 0.25);
-  --primary-red-light: #fef8f0;
+  --primary-red: #005288;
+  --primary-red-hover: #003d66;
+  --primary-red-glow: rgba(0, 82, 136, 0.25);
+  --primary-red-light: #f2f7fb;
   
-  --navy-darkest: #060b19;
-  --navy-dark: #0a1128;
-  --navy-medium: #111d3d;
-  --navy-light: #1b2952;
+  --plum-darkest: #001422;
+  --plum-dark: #001d31;
+  --plum-medium: #003d66;
+  --plum-accent: #005288;
+  --plum-violet: #005c99;
+  --plum-tint: #f2f7fb;
+
+  --navy-darkest: #001d31;
+  --navy-dark: #0b1926;
+  --navy-medium: #001d31;
+  --navy-light: #003d66;
   
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
   --gray-200: #e5e7eb;
   --gray-300: #d1d5db;
   --gray-400: #9ca3af;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
+  --gray-600: #4d5c6b;
+  --gray-700: #3e4c59;
   --gray-800: #1f2937;
-  --gray-900: #111827;
+  --gray-900: #0b1926;
   
   --success-green: #10b981;
-  --warning-amber: #c5762a;
+  --warning-amber: #005288;
   --text-white: #ffffff;
   
-  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -38,8 +45,8 @@
   --shadow-lg: none;
   --shadow-red: none;
   
-  --container-max: 1280px;
-  --transition: none;
+  --container-max: 1240px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -129,7 +136,7 @@ p {
   justify-content: center;
   gap: 0.75rem;
   background: transparent;
-  color: #c5762a;
+  color: #004889;
   font-weight: 900;
   font-size: 0.88rem;
   text-transform: uppercase;
@@ -147,7 +154,7 @@ p {
 .badge-tag.dark {
   background: transparent;
   border: none;
-  color: #e59b38;
+  color: #3a86c9;
 }
 
 .badge-tag.dark::before,
@@ -197,7 +204,7 @@ p {
 .btn-primary {
   background-color: var(--primary-red);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(197, 118, 42, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 72, 137, 0.25);
 }
 
 .btn-primary:hover {
@@ -239,7 +246,7 @@ p {
 }
 
 .btn-emergency {
-  background: linear-gradient(135deg, #c5762a 0%, #a85f1c 100%);
+  background: linear-gradient(135deg, #004889 0%, #003566 100%);
   color: #ffffff;
   font-weight: 800;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -361,15 +368,15 @@ p {
 
 .nav-link:hover,
 .nav-link.active {
-  color: #c5762a;
-  background-color: #fef8f0;
+  color: #004889;
+  background-color: #eef5fb;
 }
 
 .btn-get-quote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #c5762a;
+  background-color: #004889;
   color: #ffffff;
   font-size: 1.05rem;
   font-weight: 700;
@@ -384,7 +391,7 @@ p {
 }
 
 .btn-get-quote:hover {
-  background-color: #a85f1c;
+  background-color: #003566;
   color: #ffffff;
 }
 
@@ -552,7 +559,7 @@ p {
 }
 
 .hero-text-slide h1 span {
-  color: #c5762a;
+  color: #004889;
   display: block;
   margin-top: 0.2rem;
   white-space: normal;
@@ -639,8 +646,8 @@ p {
 
 .hero-indicator-line.active {
   width: 48px;
-  background: #c5762a;
-  box-shadow: 0 0 10px rgba(197, 118, 42, 0.6);
+  background: #004889;
+  box-shadow: 0 0 10px rgba(0, 72, 137, 0.6);
 }
 
 
@@ -1018,7 +1025,7 @@ p {
 .about-value-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
   margin-bottom: 0.75rem;
 }
@@ -1033,6 +1040,7 @@ p {
 .about-value-title {
   font-size: 1.25rem;
   margin-bottom: 0;
+  text-align: center;
 }
 
 .about-value-desc {
@@ -1228,7 +1236,7 @@ p {
 }
 
 .service-back-link {
-  color: #c5762a;
+  color: #004889;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1804,7 +1812,7 @@ textarea.calc-input::placeholder {
 }
 
 .calc-estimate-price span {
-  color: #c5762a;
+  color: #004889;
 }
 
 /* Sectors Grid */
@@ -2127,7 +2135,7 @@ textarea.calc-input::placeholder {
   font-size: 0.88rem;
   font-weight: 900;
   letter-spacing: 0.12em;
-  color: #c5762a;
+  color: #004889;
   text-transform: uppercase;
 }
 
@@ -2226,7 +2234,7 @@ textarea.calc-input::placeholder {
    SECURITAS DESIGN SYSTEM UTILITIES & TOKENS
    ========================================================================== */
 :root {
-  --sec-navy: #031f30;
+  --sec-navy: #001d31;
   --sec-navy-light: #0d2a3f;
   --sec-purple: #6c47cf;
   --sec-purple-hover: #5e33cc;
@@ -2234,7 +2242,7 @@ textarea.calc-input::placeholder {
   --sec-purple-tint: rgba(194, 180, 252, 0.12);
   --sec-grey-bg: #f4f4f5;
   --sec-grey-border: #e5e5e4;
-  --sec-text-dark: #031f30;
+  --sec-text-dark: #001d31;
   --sec-text-muted: #53565a;
   --sec-text-light: #ffffff;
 }
@@ -2266,7 +2274,7 @@ textarea.calc-input::placeholder {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #c5762a;
+  color: #004889;
   margin-bottom: 0.75rem;
   display: flex;
   align-items: center;
@@ -2278,7 +2286,7 @@ textarea.calc-input::placeholder {
 }
 
 .sec-section-dark .sec-label {
-  color: #e59b38;
+  color: #3a86c9;
 }
 
 .sec-heading {

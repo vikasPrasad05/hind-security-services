@@ -1,0 +1,256 @@
+---
+const cards = [
+  {
+    value: "1 Lakh+",
+    title: "Workforce Deployed",
+    desc: "A large workforce supporting security operations and mobilisation at scale.",
+    icon: "users"
+  },
+  {
+    value: "3,100+",
+    title: "Clients Across Industries",
+    desc: "Serving clients across diverse sectors with dependable and technology-driven security solutions.",
+    icon: "award"
+  },
+  {
+    value: "24/7",
+    title: "Command Centre Monitoring",
+    desc: "Centralized monitoring and operational oversight supported by command and control systems.",
+    icon: "headset"
+  },
+  {
+    value: "19,000+",
+    title: "Sites Secured",
+    desc: "Security presence across India and regional operations.",
+    icon: "bulb"
+  }
+];
+---
+
+<section class="pg-why-wrapper" id="why-choose-us">
+  <div class="pg-why-card-container">
+    <div class="pg-why-inner">
+      <div class="pg-why-header">
+        <div class="pg-why-eyebrow">
+          <span>◇</span> WHY CHOOSE US
+        </div>
+        <h2 class="pg-why-title">
+          Integrated Security. <span>Proven<br />Operational Excellence.</span>
+        </h2>
+        <p class="pg-why-sub">
+          Delivering reliable security solutions through experienced leadership, trained professionals,<br />
+          technology and centralized operational oversight.
+        </p>
+      </div>
+
+      <div class="pg-why-grid">
+        {cards.map((c) => (
+          <div class="pg-why-glass-card">
+            <div class="pg-why-icon" aria-hidden="true">
+              {c.icon === 'users' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              )}
+              {c.icon === 'award' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              )}
+              {c.icon === 'headset' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              )}
+              {c.icon === 'bulb' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+              )}
+            </div>
+            <div class="pg-why-val">{c.value}</div>
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="pg-why-cta-wrap">
+        <a href="/about" class="pg-why-pill-btn">
+          <span>KNOW MORE ABOUT US</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Subtle bottom-left pointer notch like Screenshot 4 -->
+    <div class="pg-why-notch" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .pg-why-wrapper {
+    background-color: #ffffff;
+    padding: 1.25rem 1rem 2rem 1rem;
+  }
+
+  .pg-why-card-container {
+    position: relative;
+    background: linear-gradient(135deg, #001d31 0%, #002b47 50%, #001422 100%);
+    border-radius: 16px;
+    padding: 5rem 1.5rem;
+    color: #ffffff;
+  }
+
+  .pg-why-notch {
+    position: absolute;
+    bottom: -14px;
+    left: 48px;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 15px solid #001d31;
+  }
+
+  .pg-why-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .pg-why-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.25rem auto;
+  }
+
+  .pg-why-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.78);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .pg-why-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.9rem 0;
+  }
+
+  .pg-why-title span {
+    color: #4ea3d8;
+  }
+
+  .pg-why-sub {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .pg-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .pg-why-glass-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 12px;
+    padding: 1.75rem 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .pg-why-glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(78, 163, 216, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .pg-why-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.35rem;
+  }
+
+  .pg-why-val {
+    font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .pg-why-glass-card h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.65rem 0;
+  }
+
+  .pg-why-glass-card p {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .pg-why-cta-wrap {
+    text-align: center;
+  }
+
+  .pg-why-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 1.85rem;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .pg-why-pill-btn:hover {
+    background-color: #ffffff;
+    color: #001d31;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .pg-why-pill-btn svg {
+    transition: transform 0.25s ease;
+  }
+
+  .pg-why-pill-btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 960px) {
+    .pg-why-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .pg-why-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-why-card-container {
+      padding: 3.5rem 1.25rem;
+    }
+  }
+</style>
+
